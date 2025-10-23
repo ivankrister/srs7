@@ -1,7 +1,10 @@
 
 services:
   srs:
+    # Use architecture-specific image for hosting compatibility
+    # Change to :amd64 for x86_64 servers, :latest for local ARM64
     image: ivankristers/srs:latest
+    # image: ivankristers/srs:latest
     container_name: srs-server
     ports:
       # RTMP streaming port
