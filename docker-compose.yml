@@ -1,0 +1,43 @@
+
+services:
+  srs:
+    image: ivankristers/srs:latest
+    container_name: srs-server
+    ports:
+      # RTMP streaming port
+      - "1935:1935"
+      # HTTP API port
+      - "1985:1985"
+      # HTTP static files and HLS port
+      - "8080:8080"
+      # WebRTC UDP port
+      - "8000:8000/udp"
+      # Additional WebRTC UDP port range (optional)
+      - "10080:10080/udp"
+      # SIP port (optional)
+      - "5060:5060"
+      # GB28181 port (optional)
+      - "9000:9000"
+    volumes:
+      # Mount the custom configuration
+      - ./conf/srs.conf:/usr/local/srs/conf/srs.conf:ro
+      # Mount logs directory for persistence
+      - ./logs:/usr/local/srs/objs/logs
+      # Mount HLS output directory (SRS writes HLS here)
+      - ./hls:/usr/local/srs/objs/nginx/html
+    environment:
+      # Disable daemon mode for Docker
+      - SRS_DAEMON=off
+      # Enable Docker mode
+      - SRS_IN_DOCKER=on
+      # Set log to console for Docker
+      - SRS_SRS_LOG_TANK=console
+      # Set WebRTC candidate IP (auto-detect if not set)
+      - CANDIDATE=${CANDIDATE:-*}
+    command: ["./objs/srs", "-c", "conf/srs.conf"]
+    restart: unless-stopped
+    networks:
+      - srs-network
+networks:
+  srs-network:
+    driver: bridge

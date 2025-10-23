@@ -1,0 +1,255 @@
+# SRS v7 Docker Project .gitignore
+
+# =============================================================================
+# Runtime and Log Files
+# =============================================================================
+# SRS log files
+logs/
+*.log
+*.log.*
+
+# HLS output files (generated during streaming)
+hls/
+*.m3u8
+*.ts
+*.flv
+*.mp4
+
+# =============================================================================
+# Docker Build Files (not needed since using Docker Hub image)
+# =============================================================================
+# We keep Dockerfile for reference but ignore build context
+.dockerignore
+
+# Docker build cache and temporary files
+.docker/
+
+# =============================================================================
+# Environment and Configuration
+# =============================================================================
+# Environment variables (may contain sensitive data)
+.env
+.env.local
+.env.*.local
+
+# Backup configuration files
+*.conf.bak
+*.conf.backup
+conf/*.bak
+
+# =============================================================================
+# Development and IDE Files
+# =============================================================================
+# VSCode
+.vscode/
+*.code-workspace
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# =============================================================================
+# System Files
+# =============================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.tmp
+*.temp
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# =============================================================================
+# Temporary and Cache Files
+# =============================================================================
+# General temporary files
+*.tmp
+*.temp
+*.cache
+*.pid
+*.seed
+*.pid.lock
+
+# Node.js (if you add any web interface later)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python (if you add any Python scripts)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# =============================================================================
+# Media Files (usually too large for git)
+# =============================================================================
+# Video files
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.wmv
+*.flv
+*.webm
+*.m4v
+*.3gp
+
+# Audio files
+*.mp3
+*.wav
+*.flac
+*.aac
+*.ogg
+*.wma
+*.m4a
+
+# Image files (large ones)
+*.psd
+*.ai
+*.eps
+
+# =============================================================================
+# SSL/TLS Certificates and Keys
+# =============================================================================
+# SSL certificates and private keys
+*.pem
+*.key
+*.crt
+*.cert
+*.p12
+*.pfx
+*.jks
+
+# =============================================================================
+# Database Files
+# =============================================================================
+*.db
+*.sqlite
+*.sqlite3
+
+# =============================================================================
+# Archive Files
+# =============================================================================
+*.zip
+*.tar
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.rar
+*.7z
+
+# =============================================================================
+# Keep These Important Files (explicitly include)
+# =============================================================================
+# Ensure these are never ignored even if patterns above match
+!README.md
+!docker-compose.yml
+!conf/srs.conf
+!manage.sh
+!nginx/nginx.conf
+!.gitignore
+
+# =============================================================================
+# Project-Specific Ignores
+# =============================================================================
+# Test files and recordings
+test/
+recordings/
+streams/
+output/
+
+# Backup directories
+backup/
+backups/
+
+# Performance monitoring files
+*.perf
+*.prof
+
+# Core dumps
+core
+core.*
+
+# =============================================================================
+# Future Extensions
+# =============================================================================
+# If you add monitoring tools
+grafana/
+prometheus/
+*.monitoring
+
+# If you add CI/CD
+.github/workflows/secrets/
+ci/secrets/
+
+# If you add Kubernetes manifests
+k8s/secrets/
+*.secret.yaml
